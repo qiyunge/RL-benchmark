@@ -21,7 +21,6 @@ agent = SARSAControl(
     gamma=0.99)
 
 policy = EpsilonGreedyPolicy(
-    q_values=agent.q_values,
     epsilon=0.1,
     seed=42)
 
@@ -58,3 +57,4 @@ def main():
     output = Path("output")
     output.mkdir(exist_ok=True, parents=True)
     plt.savefig(output / "sarsa_cartpole.png", dpi=300)
+    plt.close()
