@@ -43,5 +43,28 @@ def main():
     )
     plt.close()
     
+    plt.plot( 
+        mc.values[1:-1],
+        label="Estimated",
+        marker="o",
+    )
+    plt.plot(
+        true_values[1:-1],
+        label="True",
+        marker="x",
+    )
+    
+    plt.title("Monte Carlo Prediction on Random Walk")
+    plt.legend()
+    
+    plt.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(
+        f"{output_dir}/mc_random_walk_values.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+    plt.close()
+    
 if __name__ == "__main__":
     main()

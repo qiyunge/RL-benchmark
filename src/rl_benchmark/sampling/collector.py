@@ -5,9 +5,9 @@ from rl_benchmark.contracts import (
     Episode,
 )
 
-def collect_episode(env: Environment, policy: Policy) -> Episode:
+def iter_transitions(env: Environment, policy: Policy, *, seed: int | None = None):
     
-    transitions: list[Transition] = []
+       
     state, _ = env.reset()
     
     while True:
@@ -22,13 +22,17 @@ def collect_episode(env: Environment, policy: Policy) -> Episode:
             terminated=terminated,
             truncated=truncated
         )
-        transitions.append(
-            transition
-        )
+        
+        yield transition
         
         if transition.done:
             break
         
         state = next_state
+    
+
+def collect_episode(env: Environment, policy: Policy) -> Episode:
+    
+    transitions = list(iter_transitions(env, policy))
         
     return Episode(transitions=tuple(transitions))
